@@ -1,3 +1,13 @@
+// --- Privacy / DPDP configuration ---
+// Bump PRIVACY_POLICY_VERSION whenever privacy-policy.html changes materially.
+window.SKYPASS_PRIVACY = {
+    policyVersion: '2.0',
+    // Consent wording shown to the user. Bump consentTextVersion if the checkbox wording changes.
+    consentTextVersion: '1.0',
+    consentPurpose: 'Visa enquiry response, consultation and facilitation of requested services',
+    marketingPurpose: 'Promotional offers, travel updates and marketing communications'
+};
+
 // Sticky Header Logic
 const header = document.querySelector('header');
 window.addEventListener('scroll', () => {
@@ -153,6 +163,18 @@ document.addEventListener('DOMContentLoaded', () => {
              countryCodeSelect.addEventListener('change', validatePhone);
         }
 
+        const consentServiceInput = document.getElementById('consentService');
+        if (consentServiceInput) {
+            consentServiceInput.addEventListener('change', () => {
+                if (consentServiceInput.checked) {
+                    const block = form.querySelector('.consent-block');
+                    const err = document.getElementById('consent-error');
+                    if (block) block.classList.remove('has-error');
+                    if (err) err.classList.remove('visible');
+                }
+            });
+        }
+
         form.addEventListener('submit', async (e) => {
             // Prevent page reload on submit
             e.preventDefault();
@@ -184,8 +206,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             
+            // 4. Mandatory service consent (DPDP). Marketing consent is optional and separate.
+            const consentServiceBox = document.getElementById('consentService');
+            const consentMarketingBox = document.getElementById('consentMarketing');
+            const consentBlock = form.querySelector('.consent-block');
+            const consentError = document.getElementById('consent-error');
+            if (!consentServiceBox || !consentServiceBox.checked) {
+                if (consentBlock) consentBlock.classList.add('has-error');
+                if (consentError) consentError.classList.add('visible');
+                if (consentServiceBox) consentServiceBox.focus();
+                showStatus('Please tick the consent box to submit your enquiry.', 'error');
+                return;
+            }
+            if (consentBlock) consentBlock.classList.remove('has-error');
+            if (consentError) consentError.classList.remove('visible');
+
             // Combine country code and phone
             const fullPhone = data.countryCode + data.phone;
+
+            // Consent record (the server should also stamp its own receipt time)
+            const privacyCfg = window.SKYPASS_PRIVACY;
+            const consentAt = new Date().toISOString();
+            const marketingOptIn = !!(consentMarketingBox && consentMarketingBox.checked);
+            const enquiryId = (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : 'enq-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
 
             // Set loading state UI
             const originalBtnText = submitBtn.innerHTML;
@@ -208,7 +253,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         email: data.email,
                         country: data.country,
                         travelDate: data.travelDate,
-                        message: data.message || ""
+                        message: data.message || "",
+                        // --- Consent record ---
+                        enquiryId: enquiryId,
+                        consentService: true,
+                        consentServiceAt: consentAt,
+                        consentPurpose: privacyCfg.consentPurpose,
+                        consentMarketing: marketingOptIn,
+                        consentMarketingAt: marketingOptIn ? consentAt : "",
+                        privacyPolicyVersion: privacyCfg.policyVersion,
+                        consentTextVersion: privacyCfg.consentTextVersion,
+                        consentSourcePage: window.location.pathname
                     })
                 });
 

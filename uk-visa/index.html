@@ -45,10 +45,10 @@
       "email": "consult@skypassvisas.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "3rd Floor, Jos Annexe Building, MG Road, Jos Junction, Ernakulam South",
+        "streetAddress": "Skypass Visa Services, Ground Floor, Kubz Office, Padamugal - Palachuvadu Rd, Satellite Twp, Kakkanad",
         "addressLocality": "Kochi",
         "addressRegion": "Kerala",
-        "postalCode": "682016",
+        "postalCode": "682030",
         "addressCountry": "IN"
       },
       "sameAs": [
@@ -413,15 +413,47 @@
                         <label for="message">Optional Message</label>
                         <textarea id="message" name="message" placeholder="Tell us about your specific requirements..."
                             rows="4"></textarea>
+                        <span class="field-hint">Please do not enter passport numbers or other ID details here. We will
+                            tell you how to share documents securely once we speak.</span>
+                    </div>
+
+                    <div class="consent-block">
+                        <p class="consent-purpose">
+                            <i class="fas fa-shield-alt"></i>
+                            We use the details above only to respond to your visa enquiry, provide consultation and
+                            facilitate the services you request.
+                        </p>
+
+                        <label class="consent-check" for="consentService">
+                            <input type="checkbox" id="consentService" name="consentService" required
+                                aria-describedby="consent-error">
+                            <span>I consent to Skypass Visa Services collecting and processing the personal information
+                                I provide to respond to my visa enquiry, provide consultation and facilitate the
+                                requested services. I have read and understood the
+                                <a href="../privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+                                <span class="required">*</span></span>
+                        </label>
+                        <span id="consent-error" class="inline-error" role="alert">Please tick the consent box above to
+                            submit your enquiry.</span>
+
+                        <label class="consent-check" for="consentMarketing">
+                            <input type="checkbox" id="consentMarketing" name="consentMarketing">
+                            <span>I agree to receive promotional offers, travel updates and marketing communications
+                                from Skypass Visa Services. <em class="consent-optional">(Optional)</em></span>
+                        </label>
+
+                        <p class="consent-note">
+                            You can withdraw your consent at any time using our
+                            <a href="../privacy-request.html">Privacy Request form</a> or by emailing
+                            <a href="mailto:consult@skypassvisas.com">consult@skypassvisas.com</a>.
+                            Your rights and how we handle your data are explained in our
+                            <a href="../privacy-policy.html">Privacy Policy</a>.
+                        </p>
                     </div>
 
                     <button type="submit" id="submit-btn" class="submit-button">
                         Submit Request <i class="fas fa-arrow-right"></i>
                     </button>
-
-                    <div class="form-footer">
-                        By submitting, you agree to our <a href="../privacy-policy.html">Privacy Policy</a>.
-                    </div>
                 </form>
 
                 <div class="contact-details">
@@ -432,8 +464,8 @@
                         <span>Phone:</span> <a href="tel:+918590911474">+91 8590911474</a>
                     </div>
                     <div class="contact-item">
-                        <span>Address:</span> 3rd Floor, Jos Annexe Building, Skypass Visa Services KUBZ, Mahatma Gandhi Rd, opposite Bhima Jewels, Jos Junction, Ernakulam South,<br>
-                        Kochi, Ernakulam, Kerala 682016
+                        <span>Address:</span> Skypass Visa Services, Ground Floor, Kubz Office, Padamugal - Palachuvadu Rd, Satellite Twp, Kakkanad,<br>
+                        Ernakulam, Kerala 682030
                     </div>
                 </div>
                 <div class="social-links">
@@ -453,9 +485,11 @@
         <p style="margin-top: 8px; font-size: 0.85em;">
             <a href="/privacy-policy.html" style="color: inherit; text-decoration: underline; opacity: 0.7;">Privacy Policy</a>
             &nbsp;|&nbsp;
+            <a href="../privacy-request.html" style="color: inherit; text-decoration: underline; opacity: 0.7;">Privacy Requests</a>
+            &nbsp;|&nbsp;
             <a href="/careers.html" style="color: inherit; text-decoration: underline; opacity: 0.7;">Careers</a>
         </p>
-        <p style="margin-top: 8px; font-size: 0.8em; opacity: 0.6;">3rd Floor, Jos Annexe Building, MG Road, Kochi, Kerala 682016, India</p>
+        <p style="margin-top: 8px; font-size: 0.8em; opacity: 0.6;">Skypass Visa Services, Ground Floor, Kubz Office, Padamugal - Palachuvadu Rd, Satellite Twp, Kakkanad, Ernakulam, Kerala 682030, India</p>
     </footer>
 
     <!-- Floating WhatsApp Button -->
@@ -464,7 +498,7 @@
         <span>Chat with us</span>
     </a>
 
-    <script src="../js/scripts.js?v=1.1"></script>
+    <script src="../js/scripts.js?v=1.2"></script>
 </body>
 
 </html>

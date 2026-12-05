@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Requests | Skypass Visa Services</title>
+    <meta name="description"
+        content="Request access to, correction or deletion of your personal data, withdraw consent or raise a privacy grievance with Skypass Visa Services.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://skypassvisas.com/privacy-request.html">
+
+    <!-- Favicon & Theme -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="/"><img src="assets/skypass_logo.png" alt="Skypass Visa Services Logo" class="logo"></a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#countries">Destinations</a></li>
+                <li><a href="index.html#faq">FAQ</a></li>
+                <li><a href="careers.html">Careers</a></li>
+                <li><a href="index.html#contact" class="cta-button-small">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact" style="padding-top: 9rem;">
+            <div class="contact-container">
+                <h2>Privacy Requests</h2>
+                <p>Exercise your rights over the personal data Skypass Visa Services holds about you.</p>
+
+                <div class="privacy-request-intro" style="margin-top: 1.5rem;">
+                    <p>You can use this form to ask us to give you access to your personal data, correct or update it,
+                        erase it, withdraw a consent you gave us, nominate another person to exercise your rights, or
+                        raise a privacy grievance. Details of how we handle personal data are in our
+                        <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                    <p>For your protection, <strong>we verify your identity before acting on a request</strong>, and we
+                        do not delete records automatically. Where the law requires us to keep certain records (for
+                        example, accounting or tax records), we will tell you what we have kept and why.</p>
+                    <p>Please do not include passport numbers, ID numbers or payment details in this form. If we need
+                        them to verify you, we will ask through a secure channel.</p>
+                </div>
+
+                <form id="privacy-request-form" class="lead-form privacy-request-form" novalidate>
+                    <div id="pr-status" class="form-status" role="status" aria-live="polite"></div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pr-name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="pr-name" name="name" placeholder="As given in your enquiry" required
+                                autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="pr-contact">Registered Email or Phone <span class="required">*</span></label>
+                            <input type="text" id="pr-contact" name="contact"
+                                placeholder="The email or number you used with us" required autocomplete="email">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="pr-type">Request Type <span class="required">*</span></label>
+                            <select id="pr-type" name="requestType" required>
+                                <option value="" selected disabled>Select a request type</option>
+                                <option value="access">Access to my personal information</option>
+                                <option value="correction">Correction, completion or update of my information</option>
+                                <option value="erasure">Erasure (deletion) of my information</option>
+                                <option value="withdraw-consent-all">Withdraw my consent (all processing)</option>
+                                <option value="withdraw-consent-marketing">Withdraw marketing consent only</option>
+                                <option value="nomination">Nominate a person to exercise my rights</option>
+                                <option value="grievance">Raise a privacy grievance</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="pr-description">Description <span class="required">*</span></label>
+                            <textarea id="pr-description" name="description" rows="5" required
+                                placeholder="Tell us what you need. For corrections, say what is wrong and what it should be. For a nomination, give the nominee's name and how to contact them."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Honeypot: real users never see or fill this -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="pr-website">Leave this field empty</label>
+                        <input type="text" id="pr-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="consent-block">
+                        <label class="consent-check" for="pr-confirm">
+                            <input type="checkbox" id="pr-confirm" name="confirm" required>
+                            <span>I confirm that this request concerns me, or that I am authorised to make it on the
+                                person's behalf. I understand that Skypass Visa Services may ask me to verify my
+                                identity before acting, and that some records may need to be kept where the law
+                                requires. <span class="required">*</span></span>
+                        </label>
+                        <p class="consent-note">We use the details on this form only to verify and respond to your
+                            request. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                    </div>
+
+                    <button type="submit" id="pr-submit" class="submit-button">
+                        Submit Request <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span>Email:</span> <a href="mailto:consult@skypassvisas.com">consult@skypassvisas.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>Phone:</span> <a href="tel:+918590911474">+91 8590911474</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Skypass Visa Services. All rights reserved.</p>
+        <p class="footer-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="privacy-request.html">Privacy Requests</a>
+        </p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/+918590911474" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat with us</span>
+    </a>
+
+    <script src="js/scripts.js?v=1.2"></script>
+    <script src="js/privacy-request.js?v=1.0"></script>
+</body>
+
+</html>
